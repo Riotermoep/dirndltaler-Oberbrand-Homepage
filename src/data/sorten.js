@@ -24,8 +24,8 @@ export const SORTEN = [
     ],
     allergene: null,
     text: 'Die Kraft des Sommers steckt in dir, a Fest fia olle Sinn. Dei Essenz ins Glasl gossn, is für jeden Gaumen a Gewinn.',
-    bild: 'marille.jpg',
-    bildAlt: 'Flasche Marille mit zwei Gläsern auf einem Holzbrett vor einer Wiese',
+    bild: 'marille-flasche.jpg', freigestellt: true,
+    bildAlt: 'Flasche Marille, 350 ml, schlanke Glasflasche mit orangem Pinselstrich und weißem Etikett',
   },
   {
     slug: 'zwetschke',
@@ -39,8 +39,8 @@ export const SORTEN = [
     ],
     allergene: null,
     text: null,
-    bild: null,
-    bildAlt: null,
+    bild: 'zwetschke-flasche.jpg', freigestellt: true,
+    bildAlt: 'Flasche Zwetschke, 350 ml, schlanke Glasflasche mit dunkelblau-rotem Pinselstrich und weißem Etikett',
   },
   { slug: 'kirsch', name: 'Kirsch', art: 'Edelbrand', bezeichnung: null, vol: 41, groessen: [], allergene: null, text: null, bild: null, bildAlt: null },
   {
@@ -55,10 +55,10 @@ export const SORTEN = [
     ],
     allergene: null,
     text: 'Der Edelbrand unserer Birn, bleibt da auf ewig in deim Hirn. Des Aroma is unermesslich, des mocht eam unvergesslich.',
-    bild: null,
-    bildAlt: null,
+    bild: 'birne-flasche.jpg', freigestellt: true,
+    bildAlt: 'Flasche Birne, 350 ml, schlanke Glasflasche mit grün-gelbem Pinselstrich und weißem Etikett',
   },
-  { slug: 'aronia', name: 'Aronia', art: 'Edelbrand', bezeichnung: null, vol: 41, groessen: [], allergene: null, text: null, bild: null, bildAlt: null },
+  { slug: 'aronia', name: 'Aronia', art: 'Edelbrand', bezeichnung: null, vol: 41, groessen: [], allergene: null, text: null, bild: 'aronia-flasche.jpg', freigestellt: true, bildAlt: 'Flasche Aronia, 200 ml, schlanke Glasflasche mit weinrot-blauem Pinselstrich und weißem Etikett' },
   {
     slug: 'dirndlvodka',
     name: 'Dirndlvodka',
@@ -103,8 +103,8 @@ export const SORTEN = [
     ],
     allergene: null,
     text: 'Von unsre Äpfel kummt da Most, der wird da schmecken, wennst erm kost. Verfeinert mit Gewürzen, des Geschmackserlebnis willst ned verkürzen.',
-    bild: null,
-    bildAlt: null,
+    bild: 'mostlikoer-flasche.jpg', freigestellt: true,
+    bildAlt: 'Flasche Mostlikör, 500 ml, bauchige Glasflasche mit bernsteinfarbenem Inhalt und weißem Etikett',
   },
   {
     slug: 'muskateller-trester',
@@ -115,8 +115,8 @@ export const SORTEN = [
     groessen: [],
     allergene: null,
     text: null,
-    bild: null,
-    bildAlt: null,
+    bild: 'muskateller-trester-flasche.jpg', freigestellt: true,
+    bildAlt: 'Flasche Muskateller Trester, 200 ml, schlanke Glasflasche mit goldgelbem Inhalt und weißem Etikett',
   },
 ];
 
