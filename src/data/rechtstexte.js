@@ -7,7 +7,7 @@
 import { SITE } from './site.js';
 import { euroText } from './sorten.js';
 
-export const STAND = '21. November 2026';
+export const STAND = '30. November 2026';
 
 export function agb() {
   return [
@@ -42,6 +42,7 @@ export function agb() {
       absaetze: [
         `4.1 Alle Preise sind Gesamtpreise in Euro und enthalten die gesetzliche Umsatzsteuer und die Alkoholsteuer.`,
         `4.2 Versandkosten werden vor Abgabe der Bestellung gesondert ausgewiesen: ${euroText(SITE.versand.pauschale)} je Bestellung, ab einem Bestellwert von ${euroText(SITE.versand.freiAb)} versandkostenfrei. Bei Abholung ab Hof fallen keine Versandkosten an.`,
+        `4.3 Unsere Flaschen sind Mehrwegflaschen. Je Flasche wird ein Pfand von ${euroText(SITE.pfand)} berechnet, das vor Abgabe der Bestellung gesondert ausgewiesen wird. Das Pfand wird bei Rückgabe der leeren, unbeschädigten Flasche an unserem Hof erstattet.`,
       ],
     },
     {
