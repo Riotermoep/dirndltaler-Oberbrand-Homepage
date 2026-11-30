@@ -42,7 +42,8 @@ export const SORTEN = [
     bild: 'zwetschke-flasche.jpg', freigestellt: true,
     bildAlt: 'Flasche Zwetschke, 350 ml, schlanke Glasflasche mit dunkelblau-rotem Pinselstrich und weißem Etikett',
   },
-  { slug: 'kirsch', name: 'Kirsch', art: 'Edelbrand', bezeichnung: null, vol: 41, groessen: [], allergene: null, text: null, bild: null, bildAlt: null },
+  { slug: 'kirsch', name: 'Kirsch', art: 'Edelbrand', bezeichnung: null, vol: 41, groessen: [{ ml: 200, preis: 16.9 }, { ml: 350, preis: 28.9 }], allergene: null, text: null, bild: null, bildAlt: null },
+  { slug: 'vogelbeere', name: 'Vogelbeere', art: 'Edelbrand', bezeichnung: null, vol: null, groessen: [{ ml: 200, preis: 39.9 }, { ml: 350, preis: 69.9 }], allergene: null, text: null, bild: null, bildAlt: null },
   {
     slug: 'birne',
     name: 'Birne',
@@ -58,7 +59,7 @@ export const SORTEN = [
     bild: 'birne-flasche.jpg', freigestellt: true,
     bildAlt: 'Flasche Birne, 350 ml, schlanke Glasflasche mit grün-gelbem Pinselstrich und weißem Etikett',
   },
-  { slug: 'aronia', name: 'Aronia', art: 'Edelbrand', bezeichnung: null, vol: 41, groessen: [], allergene: null, text: null, bild: 'aronia-flasche.jpg', freigestellt: true, bildAlt: 'Flasche Aronia, 200 ml, schlanke Glasflasche mit weinrot-blauem Pinselstrich und weißem Etikett' },
+  { slug: 'aronia', name: 'Aronia', art: 'Edelbrand', bezeichnung: null, vol: 41, groessen: [{ ml: 200, preis: 45.9 }], allergene: null, text: null, bild: 'aronia-flasche.jpg', freigestellt: true, bildAlt: 'Flasche Aronia, 200 ml, schlanke Glasflasche mit weinrot-blauem Pinselstrich und weißem Etikett' },
   {
     slug: 'dirndlvodka',
     name: 'Dirndlvodka',
