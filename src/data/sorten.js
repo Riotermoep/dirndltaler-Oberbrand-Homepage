@@ -43,6 +43,7 @@ export const SORTEN = [
     bildAlt: 'Flasche Zwetschke, 350 ml, schlanke Glasflasche mit dunkelblau-rotem Pinselstrich und weißem Etikett',
   },
   { slug: 'kirsch', name: 'Kirsch', art: 'Edelbrand', bezeichnung: null, vol: 41, groessen: [{ ml: 200, preis: 16.9 }, { ml: 350, preis: 28.9 }], allergene: null, text: null, bild: null, bildAlt: null },
+  { slug: 'apfel', name: 'Apfel', art: 'Edelbrand', bezeichnung: null, vol: 41, groessen: [{ ml: 200, preis: 16.9 }, { ml: 350, preis: 28.9 }], allergene: null, text: null, bild: null, bildAlt: null },
   { slug: 'vogelbeere', name: 'Vogelbeere', art: 'Edelbrand', bezeichnung: null, vol: null, groessen: [{ ml: 200, preis: 39.9 }, { ml: 350, preis: 69.9 }], allergene: null, text: null, bild: null, bildAlt: null },
   {
     slug: 'birne',
@@ -113,7 +114,7 @@ export const SORTEN = [
     art: 'Special Edition · aus dem Sherryfass',
     bezeichnung: null,
     vol: null,
-    groessen: [],
+    groessen: [{ ml: 200, preis: 39.9 }],
     allergene: null,
     text: null,
     bild: 'muskateller-trester-flasche.jpg', freigestellt: true,
