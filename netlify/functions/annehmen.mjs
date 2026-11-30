@@ -4,7 +4,7 @@
 
 import { SITE } from '../../src/data/site.js';
 import { postBereit, senden, mitFuss, zeitpunkt } from '../lib/post.mjs';
-import { stripe, bestellungLaden, codeGueltig, vertragText } from '../lib/bestellung.mjs';
+import { stripe, bestellungLaden, codeGueltig, vertragText, barLesen, barBestellung } from '../lib/bestellung.mjs';
 import { GEWAEHRLEISTUNG_PNG } from '../lib/gewaehrleistung-bild.mjs';
 
 const ANHAENGE = [
@@ -28,6 +28,32 @@ export default async (request) => {
   } catch {
     return antwort(400, { fehler: 'Die Anfrage konnte nicht gelesen werden.' });
   }
+  // Bestellung ohne Online-Zahlung: Die Angaben stecken unterschrieben im Link.
+  if (eingabe.t) {
+    const daten = barLesen(eingabe.t, eingabe.c);
+    if (!daten) return antwort(403, { fehler: 'Dieser Link ist nicht gültig.' });
+    if (!postBereit()) return antwort(503, { fehler: 'Der E-Mail-Versand ist nicht eingerichtet.' });
+    try {
+      const b = barBestellung(daten);
+      await senden({
+        an: b.email,
+        betreff: `Vertragsbestätigung zu deiner Bestellung ${b.nummer}`,
+        text: mitFuss(vertragText(b)),
+        anhaenge: ANHAENGE,
+      });
+      await senden({
+        an: SITE.mail,
+        betreff: `Kopie: Vertragsbestätigung ${b.nummer} an ${b.email}`,
+        text: mitFuss(vertragText(b)),
+        anhaenge: ANHAENGE,
+      });
+      return antwort(200, { meldung: `Bestellung ${b.nummer} angenommen. Die Vertragsbestätigung ist an ${b.email} unterwegs.` });
+    } catch (grund) {
+      console.error('Annahme fehlgeschlagen:', grund && grund.message);
+      return antwort(502, { fehler: 'Das hat nicht geklappt. Bitte versuche es in ein paar Minuten noch einmal.' });
+    }
+  }
+
   const sitzung = String(eingabe.b || '');
   if (!/^cs_[A-Za-z0-9_]+$/.test(sitzung) || !codeGueltig(sitzung, eingabe.c)) {
     return antwort(403, { fehler: 'Dieser Link ist nicht gültig.' });

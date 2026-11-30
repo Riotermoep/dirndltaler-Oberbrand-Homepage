@@ -1,13 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import { SORTEN } from '../data/sorten.js';
-import { SITE, kasseSichtbar } from '../data/site.js';
+import { SITE, kasseSichtbar, barModus } from '../data/site.js';
 
 const kasse = kasseSichtbar();
-const testmodus = !SITE.zahlungAktiv;
+const bar = barModus();
+const testmodus = !SITE.zahlungAktiv && !bar;
 
 const daten = {
-  versand: SITE.versand,
+  versand: bar ? { pauschale: 0, freiAb: 0 } : SITE.versand,
   pfand: SITE.pfand,
   sorten: Object.fromEntries(
     SORTEN.map((s) => [s.slug, { name: s.name, groessen: Object.fromEntries(s.groessen.map((g) => [g.ml, g.preis])) }]),
@@ -46,7 +47,7 @@ const daten = {
               <a class="knopf" href="/sorten/">Zu den Sorten</a>
             </div>
 
-            <form data-kasse class="kasse stapel versteckt" novalidate>
+            <form data-kasse data-bar={bar ? "ja" : undefined} class="kasse stapel versteckt" novalidate>
               <div class="stapel" style="width: 100%">
                 <h2>Deine Bestellung</h2>
                 <div class="tabellenrahmen">
@@ -85,6 +86,38 @@ const daten = {
                 <a class="klein" href="/warenkorb/">Warenkorb ändern</a>
               </div>
 
+              {bar ? (
+                <>
+                  <div class="hinweis-kasten text">
+                    <p>
+                      <strong>Abholung ab Hof, bar bei Übergabe.</strong> Du bestellst jetzt verbindlich und zahlst erst
+                      bei der Abholung in bar. Wir melden uns bei dir, um einen Termin auszumachen. Versand bieten wir in
+                      Kürze an.
+                    </p>
+                  </div>
+                  <input type="hidden" name="lieferart" value="abholung" />
+                  <div class="stapel" style="width: 100%">
+                    <h2>Deine Angaben</h2>
+                    <div class="feld">
+                      <label for="k-name">Vor- und Nachname</label>
+                      <input id="k-name" name="name" type="text" autocomplete="name" required />
+                    </div>
+                    <div class="feld">
+                      <label for="k-email">E-Mail-Adresse</label>
+                      <input id="k-email" name="email" type="email" autocomplete="email" required />
+                    </div>
+                    <div class="feld">
+                      <label for="k-telefon">Telefonnummer</label>
+                      <input id="k-telefon" name="telefon" type="tel" autocomplete="tel" required />
+                    </div>
+                    <div class="versteckt" aria-hidden="true">
+                      <label for="k-website">Bitte leer lassen</label>
+                      <input id="k-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <>
               <fieldset class="groessen">
                 <legend>Lieferung</legend>
                 <label class="groesse">
@@ -101,6 +134,9 @@ const daten = {
                 Ohne erfolgreiche Altersprüfung bei der Übergabe wird die Ware nicht ausgehändigt und an uns
                 zurückgesandt.
               </p>
+
+                </>
+              )}
 
               <p class="klein">{SITE.altershinweis}</p>
 
@@ -121,10 +157,17 @@ const daten = {
                 </span>
               </label>
 
-              <p class="klein leise">
-                Name, Adresse und Zahlungsart gibst du im nächsten Schritt auf der gesicherten Seite unseres
-                Zahlungsdienstleisters Stripe ein. Mit dem Abschluss der Zahlung dort ist die Bestellung verbindlich.
-              </p>
+              {bar ? (
+                <p class="klein leise">
+                  Mit dem Klick auf „Zahlungspflichtig bestellen“ ist deine Bestellung verbindlich. Bezahlt wird bar bei
+                  der Abholung am Hof.
+                </p>
+              ) : (
+                <p class="klein leise">
+                  Name, Adresse und Zahlungsart gibst du im nächsten Schritt auf der gesicherten Seite unseres
+                  Zahlungsdienstleisters Stripe ein. Mit dem Abschluss der Zahlung dort ist die Bestellung verbindlich.
+                </p>
+              )}
 
               <div class="gewaehr gewaehr--klein">
                 <a href="/gewaehrleistung/" target="_blank" rel="noopener" class="gewaehr__bild">

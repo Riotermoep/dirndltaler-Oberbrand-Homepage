@@ -19,6 +19,11 @@ export const SITE = {
   // Testmodus von Stripe. Erst zum Verkaufsstart auf true stellen.
   zahlungAktiv: false,
 
+  // true: Bestellen ohne Online-Zahlung, nur Abholung ab Hof, bar bei
+  // Übergabe. Gilt nur, solange zahlungAktiv aus ist. Erst einschalten,
+  // wenn AGB 6.2 dazu passt.
+  barAbholung: false,
+
   firmenbuch: 'FN 553514 t',
   firmenbuchgericht: 'Landesgericht St. Pölten',
   uid: 'ATU76819007',
@@ -54,5 +59,10 @@ export const RECHTLICHES = [
 // zahlungAktiv, in Vorschauen und am eigenen Rechner immer.
 export function kasseSichtbar() {
   const kontext = typeof process !== 'undefined' ? process.env.CONTEXT : undefined;
-  return SITE.zahlungAktiv || kontext !== 'production';
+  return SITE.zahlungAktiv || SITE.barAbholung || kontext !== 'production';
+}
+
+// Läuft die Kasse gerade ohne Online-Zahlung (Abholung ab Hof, bar)?
+export function barModus() {
+  return SITE.barAbholung && !SITE.zahlungAktiv;
 }

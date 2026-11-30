@@ -43,6 +43,8 @@
   }
 
   function lieferart() {
+    var fest = formular.querySelector('input[type="hidden"][name="lieferart"]');
+    if (fest) return fest.value;
     var gewaehlt = formular.querySelector('input[name="lieferart"]:checked');
     return gewaehlt ? gewaehlt.value : 'versand';
   }
@@ -103,8 +105,55 @@
     if (!alter) return fehler('Bitte bestätige, dass du mindestens 18 Jahre alt bist.');
     if (!bedingungen) return fehler('Bitte bestätige, dass du AGB und Widerrufsbelehrung gelesen hast.');
 
+    var bar = formular.hasAttribute('data-bar');
+    var kontakt = {};
+    if (bar) {
+      ['name', 'email', 'telefon', 'website'].forEach(function (feld) {
+        var el = formular.querySelector('input[name="' + feld + '"]');
+        kontakt[feld] = el ? el.value.trim() : '';
+      });
+      if (!kontakt.name) return fehler('Bitte gib deinen Vor- und Nachnamen an.');
+      if (!kontakt.email) return fehler('Bitte gib deine E-Mail-Adresse an.');
+      if (!kontakt.telefon) return fehler('Bitte gib deine Telefonnummer an.');
+    }
+
     knopf.disabled = true;
     knopf.textContent = 'Einen Moment …';
+
+    if (bar) {
+      fetch('/api/reservieren', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          name: kontakt.name,
+          email: kontakt.email,
+          telefon: kontakt.telefon,
+          website: kontakt.website,
+          alterBestaetigt: alter,
+          bedingungenGelesen: bedingungen,
+          positionen: positionen().map(function (p) {
+            return { slug: p.slug, ml: p.ml, menge: p.menge };
+          }),
+        }),
+      })
+        .then(function (antwort) {
+          return antwort
+            .json()
+            .catch(function () {
+              return {};
+            })
+            .then(function (inhalt) {
+              if (!antwort.ok || !inhalt.nummer) throw new Error(inhalt.fehler || '');
+              window.location.href = '/bestellung/danke/?bestellung=bar&nr=' + encodeURIComponent(inhalt.nummer);
+            });
+        })
+        .catch(function (grund) {
+          knopf.disabled = false;
+          knopf.textContent = 'Zahlungspflichtig bestellen';
+          fehler(grund.message || 'Die Bestellung konnte nicht gesendet werden. Bitte versuche es noch einmal.');
+        });
+      return;
+    }
 
     fetch('/api/checkout', {
       method: 'POST',
