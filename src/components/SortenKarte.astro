@@ -6,7 +6,7 @@ const preis = preisText(sorte);
 const daten = eckdaten(sorte);
 ---
 
-<article class="karte">
+<article class="karte" data-lager-karte={sorte.groessen.map((g) => `${sorte.slug}|${g.ml}`).join(' ')}>
   {
     sorte.bild ? (
       <img class:list={['karte__bild', sorte.freigestellt && 'bild--flasche']} src={`/img/${sorte.bild}`} alt={sorte.bildAlt} loading="lazy" />

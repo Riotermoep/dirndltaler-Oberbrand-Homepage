@@ -56,7 +56,7 @@ const angaben = [
                   <legend>Größe</legend>
                   {
                     sorte.groessen.map((g, i) => (
-                      <label class="groesse">
+                      <label class="groesse" data-lager={`${sorte.slug}|${g.ml}`}>
                         <input type="radio" name="groesse" value={g.ml} checked={i === 0} />
                         <span class="groesse__menge">{mlText(g.ml)}</span>
                         <span class="groesse__preis">
