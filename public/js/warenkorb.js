@@ -67,6 +67,9 @@
     var daten = JSON.parse(document.getElementById('sorten-daten').textContent);
     var sorten = daten.sorten;
     var versand = daten.versand;
+    var pfandJe = daten.pfand || 0;
+    var pfandFeld = document.querySelector('[data-korb-pfand]');
+    var pfandTitel = document.querySelector('[data-korb-pfandtitel]');
     var leer = document.querySelector('[data-korb-leer]');
     var voll = document.querySelector('[data-korb-voll]');
     var summeFeld = document.querySelector('[data-korb-summe]');
@@ -95,6 +98,7 @@
       var eintraege = Object.keys(korb);
       liste.textContent = '';
       var summe = 0;
+      var flaschen = 0;
 
       eintraege.forEach(function (schluessel) {
         var t = teilen(schluessel);
@@ -131,6 +135,7 @@
         preis.className = 'zahl';
         preis.textContent = euro.format(einzelpreis * korb[schluessel]);
         summe += einzelpreis * korb[schluessel];
+        flaschen += korb[schluessel];
 
         var weg = document.createElement('td');
         weg.className = 'zahl';
@@ -159,7 +164,11 @@
       voll.classList.toggle('versteckt', eintraege.length === 0);
       summeFeld.textContent = euro.format(summe);
       versandFeld.textContent = versandkosten === 0 ? 'kostenlos' : euro.format(versandkosten);
-      gesamtFeld.textContent = euro.format(summe + versandkosten);
+      // Das Pfand zählt nicht zum Warenwert für die Versandkostengrenze.
+      var pfand = flaschen * pfandJe;
+      if (pfandFeld) pfandFeld.textContent = euro.format(pfand);
+      if (pfandTitel) pfandTitel.textContent = 'Pfand: ' + flaschen + ' x Mehrwegflasche je ' + euro.format(pfandJe);
+      gesamtFeld.textContent = euro.format(summe + pfand + versandkosten);
     }
 
     zeichnen();

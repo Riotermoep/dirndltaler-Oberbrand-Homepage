@@ -72,7 +72,8 @@ const angaben = [
                   }
                 </fieldset>
                 <span class="klein leise">
-                  Preise inkl. 20 % USt., zzgl. <a href="/versand-und-zahlung/">Versandkosten</a>
+                  Preise inkl. 20 % USt., zzgl. {euroText(SITE.pfand)} Pfand je Flasche und
+                  <a href="/versand-und-zahlung/">Versandkosten</a>
                 </span>
                 <div class="kaufen__zeile">
                   <div class="feld feld--menge">
@@ -97,6 +98,7 @@ const angaben = [
         <ul class="hinweise">
           <li>Versand nur innerhalb Österreichs</li>
           <li>Abholung ab Hof nach Anruf, ohne Versandkosten</li>
+          <li>Mehrwegflasche: {euroText(SITE.pfand)} Pfand, bei Rückgabe am Hof bekommst du es zurück</li>
           <li>{SITE.altershinweis}</li>
         </ul>
       </div>

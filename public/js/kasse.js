@@ -7,6 +7,9 @@
   var daten = JSON.parse(document.getElementById('sorten-daten').textContent);
   var sorten = daten.sorten;
   var versand = daten.versand;
+  var pfandJe = daten.pfand || 0;
+  var pfandFeld = document.querySelector('[data-kasse-pfand]');
+  var pfandTitel = document.querySelector('[data-kasse-pfandtitel]');
   var euro = new Intl.NumberFormat('de-AT', { style: 'currency', currency: 'EUR' });
 
   var leer = document.querySelector('[data-kasse-leer]');
@@ -50,6 +53,7 @@
     formular.classList.toggle('versteckt', pos.length === 0);
     liste.textContent = '';
     var summe = 0;
+    var flaschen = 0;
     pos.forEach(function (p) {
       var zeile = document.createElement('tr');
       var name = document.createElement('th');
@@ -62,6 +66,7 @@
       preis.className = 'zahl';
       preis.textContent = euro.format(p.preis * p.menge);
       summe += p.preis * p.menge;
+      flaschen += p.menge;
       zeile.appendChild(name);
       zeile.appendChild(menge);
       zeile.appendChild(preis);
@@ -74,7 +79,10 @@
     if (hinweis) hinweis.classList.toggle('versteckt', abholung);
     summeFeld.textContent = euro.format(summe);
     versandFeld.textContent = kosten === 0 ? 'kostenlos' : euro.format(kosten);
-    gesamtFeld.textContent = euro.format(summe + kosten);
+    var pfand = flaschen * pfandJe;
+    if (pfandFeld) pfandFeld.textContent = euro.format(pfand);
+    if (pfandTitel) pfandTitel.textContent = 'Pfand: ' + flaschen + ' x Mehrwegflasche je ' + euro.format(pfandJe);
+    gesamtFeld.textContent = euro.format(summe + pfand + kosten);
   }
 
   function fehler(text) {

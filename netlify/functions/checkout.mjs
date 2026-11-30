@@ -75,6 +75,7 @@ export default async (request) => {
 
   const zeilen = [];
   let warenwertCent = 0;
+  let flaschen = 0;
   const uebersicht = [];
   for (const position of eingabe.positionen.slice(0, 40)) {
     const sorte = SORTEN.find((s) => s.slug === position.slug);
@@ -85,6 +86,7 @@ export default async (request) => {
     }
     const cent = Math.round(groesse.preis * 100);
     warenwertCent += cent * menge;
+    flaschen += menge;
     uebersicht.push(`${menge}x ${sorte.name} ${groesse.ml} ml`);
     zeilen.push({
       quantity: menge,
@@ -95,6 +97,24 @@ export default async (request) => {
           name: `${sorte.name}, ${groesse.ml} ml`,
           description: [sorte.art, sorte.vol ? `${String(sorte.vol).replace('.', ',')} % vol.` : null].filter(Boolean).join(' · '),
           metadata: { slug: sorte.slug, ml: groesse.ml },
+        },
+      },
+    });
+  }
+
+  // Pfand je Mehrwegflasche als eigene Zeile. Es zählt nicht zum Warenwert
+  // für die Versandkostengrenze.
+  const pfandCent = Math.round((SITE.pfand || 0) * 100);
+  if (pfandCent > 0 && flaschen > 0) {
+    zeilen.push({
+      quantity: flaschen,
+      price_data: {
+        currency: 'eur',
+        unit_amount: pfandCent,
+        product_data: {
+          name: 'Pfand Mehrwegflasche',
+          description: 'Rückgabe der leeren Flasche am Hof, das Pfand wird erstattet.',
+          metadata: { pfand: 'ja' },
         },
       },
     });
