@@ -774,8 +774,90 @@ th.zahl {
 }
 
 /* Freigestellte Flaschenfotos: ganz zeigen, Grund wie im Foto */
-.bild--flasche,
-.produkt__bild img.bild--flasche {
+/* Freigestellte Flasche: Rahmen in Kupfer und Wappen zeichnet die Seite, nicht das Foto. */
+.flaschenbild {
+  position: relative;
+  height: 16rem;
+  background: var(--weiss);
+}
+.produkt__bild .flaschenbild {
+  height: auto;
+  aspect-ratio: 1;
+  max-height: 32rem;
+}
+.flaschenbild img,
+.produkt__bild .flaschenbild img {
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
-  background: #f9f7f1;
+  padding: 0.9rem 0.9rem 0.6rem;
+}
+.flaschenbild::before {
+  content: '';
+  position: absolute;
+  inset: 0.6rem;
+  border: 1.5px solid var(--kupfer);
+  pointer-events: none;
+}
+.flaschenbild::after {
+  content: '';
+  position: absolute;
+  top: 1.15rem;
+  left: 1.15rem;
+  width: 1.7rem;
+  aspect-ratio: 645 / 777;
+  background: var(--rot);
+  -webkit-mask: url('/img/wappen.svg') center / contain no-repeat;
+  mask: url('/img/wappen.svg') center / contain no-repeat;
+  pointer-events: none;
+}
+.produkt__bild .flaschenbild::before {
+  inset: 1rem;
+  border-width: 2px;
+}
+.produkt__bild .flaschenbild::after {
+  top: 1.9rem;
+  left: 1.9rem;
+  width: 2.8rem;
+}
+.produkt__bild .flaschenbild img {
+  padding: 1.5rem 1.5rem 1.2rem;
+}
+
+/* Lagerstand */
+.lager-marke {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 0.15rem 0.55rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  white-space: nowrap;
+  border: 1px solid currentColor;
+}
+.lager-marke--wenige {
+  color: #8a4b00;
+  background: #fff3df;
+}
+.lager-marke--aus {
+  color: #5c5350;
+  background: #efebe6;
+}
+.groesse__menge .lager-marke {
+  margin-left: 0.6rem;
+  vertical-align: middle;
+}
+.groesse--aus {
+  cursor: not-allowed;
+  background: #f4f1ed;
+}
+.groesse--aus .groesse__preis,
+.groesse--aus .groesse__menge {
+  color: #6f6561;
+}
+.knopf:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
