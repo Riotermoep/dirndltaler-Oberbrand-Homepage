@@ -29,6 +29,9 @@ export const SITE = {
   altershinweis: 'Abgabe nur an Personen ab 18 Jahren. Übergabe nur gegen Vorlage eines amtlichen Lichtbildausweises.',
   // Versandkosten in Euro: Pauschale je Bestellung, frei ab diesem Warenwert
   versand: { pauschale: 6.4, freiAb: 150 },
+  // Pfand in Euro je Mehrwegflasche. Kommt zum Preis dazu und wird überall
+  // als eigene Zeile ausgewiesen. Zählt nicht für die Versandkostengrenze.
+  pfand: 1,
 };
 
 export const NAVIGATION = [

@@ -8,6 +8,7 @@ const testmodus = !SITE.zahlungAktiv;
 
 const daten = {
   versand: SITE.versand,
+  pfand: SITE.pfand,
   sorten: Object.fromEntries(
     SORTEN.map((s) => [s.slug, { name: s.name, groessen: Object.fromEntries(s.groessen.map((g) => [g.ml, g.preis])) }]),
   ),
@@ -64,6 +65,10 @@ const daten = {
                         <td class="zahl" data-kasse-summe />
                       </tr>
                       <tr>
+                        <th scope="row" colspan="2" data-kasse-pfandtitel>Pfand Mehrwegflaschen</th>
+                        <td class="zahl" data-kasse-pfand />
+                      </tr>
+                      <tr>
                         <th scope="row" colspan="2" data-kasse-versandtitel>Versand innerhalb Österreichs</th>
                         <td class="zahl" data-kasse-versand />
                       </tr>
@@ -76,6 +81,7 @@ const daten = {
                     </tfoot>
                   </table>
                 </div>
+                <p class="klein leise">Das Pfand bekommst du zurück, wenn du die leeren Flaschen am Hof abgibst.</p>
                 <a class="klein" href="/warenkorb/">Warenkorb ändern</a>
               </div>
 
