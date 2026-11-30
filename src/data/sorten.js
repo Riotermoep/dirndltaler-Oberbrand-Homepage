@@ -38,7 +38,7 @@ export const SORTEN = [
       { ml: 350, preis: 22.9 },
     ],
     allergene: null,
-    text: null,
+    text: 'Kennen tuat sie jeda gut, nochn brenna wirds oft ausgebuht. Unsre Früchte san lila und blau, die Zwetschken destilliert – a Supergau.',
     bild: 'zwetschke-flasche.jpg', freigestellt: true,
     bildAlt: 'Flasche Zwetschke, 350 ml, schlanke Glasflasche mit dunkelblau-rotem Pinselstrich und weißem Etikett',
   },
