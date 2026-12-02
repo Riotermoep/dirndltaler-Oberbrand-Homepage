@@ -22,7 +22,7 @@ export const SITE = {
   // true: Bestellen ohne Online-Zahlung, nur Abholung ab Hof, bar bei
   // Übergabe. Gilt nur, solange zahlungAktiv aus ist. Erst einschalten,
   // wenn AGB 6.2 dazu passt.
-  barAbholung: false,
+  barAbholung: true,
 
   firmenbuch: 'FN 553514 t',
   firmenbuchgericht: 'Landesgericht St. Pölten',

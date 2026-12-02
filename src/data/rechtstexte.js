@@ -7,7 +7,7 @@
 import { SITE } from './site.js';
 import { euroText } from './sorten.js';
 
-export const STAND = '30. November 2026';
+export const STAND = '2. Dezember 2026';
 
 export function agb() {
   return [
@@ -60,7 +60,7 @@ export function agb() {
       titel: `6. Zahlung`,
       absaetze: [
         `6.1 Wir akzeptieren folgende Zahlungsarten: ${SITE.zahlungsarten}.`,
-        `6.2 Die Zahlung wird über den Zahlungsdienstleister ${SITE.zahlungsdienst} abgewickelt und ist mit der Bestellung fällig.`,
+        `6.2 Online-Zahlungen werden über den Zahlungsdienstleister ${SITE.zahlungsdienst} abgewickelt und sind mit der Bestellung fällig. Bei Abholung ab Hof mit Barzahlung ist der Kaufpreis bei der Übergabe der Ware fällig.`,
       ],
     },
     {
