@@ -129,6 +129,7 @@ export function uebersichtText(b) {
     `Zwischensumme: ${cent(b.warenwert)}`,
     b.lieferart === 'abholung' ? 'Versand: entfällt (Abholung ab Hof)' : `Versandkosten: ${b.versand ? cent(b.versand) : 'kostenlos'}`,
     `Gesamtbetrag inkl. 20 % USt.: ${cent(b.gesamt)}`,
+    ...(b.bar ? ['Zahlung: bar bei Abholung am Hof'] : []),
     '',
     liefer,
   ].join('\n');
@@ -215,14 +216,94 @@ export function internText(b, annahmeLink) {
       '',
       uebersichtText(b),
       '',
-      'Rechnungsadresse:',
-      adresseText(b.name, b.rechnungsadresse),
-      '',
+      ...(b.bar ? [] : ['Rechnungsadresse:', adresseText(b.name, b.rechnungsadresse), '']),
       'Der Kunde hat bisher nur die Eingangsbestätigung bekommen.',
       'Bestellung annehmen und Vertragsbestätigung senden:',
       annahmeLink,
       '',
-      'Bei Übergabe den Ausweis prüfen. Kann die Bestellung nicht erfüllt werden: Kunde informieren und Zahlung in Stripe erstatten.',
+      b.bar
+        ? 'Noch nicht bezahlt: bar bei Abholung kassieren. Bei Übergabe den Ausweis prüfen. Kann die Bestellung nicht erfüllt werden: Kunde informieren.'
+        : 'Bei Übergabe den Ausweis prüfen. Kann die Bestellung nicht erfüllt werden: Kunde informieren und Zahlung in Stripe erstatten.',
     ].join('\n')
   );
+}
+
+// ---------------------------------------------------------------------------
+// Bestellung ohne Online-Zahlung: Abholung ab Hof, bar bei Übergabe.
+// Es gibt keinen Speicher. Alles, was für die Vertragsbestätigung nötig ist,
+// steckt unterschrieben im Link "Bestellung annehmen".
+
+const b64 = (text) => Buffer.from(text, 'utf8').toString('base64url');
+
+export function barBereit() {
+  return Boolean(process.env.STRIPE_WEBHOOK_SECRET);
+}
+
+// daten: { n: Nummer, z: Zeit in ms, na: Name, e: E-Mail, t: Telefon,
+//          p: [[Name, Menge, Einzelpreis in Cent], ...] }
+export function barBestellung(daten) {
+  const positionen = (daten.p || []).map(([name, menge, einzel]) => ({
+    name,
+    menge,
+    einzel,
+    summe: einzel * menge,
+    grundpreis: null,
+  }));
+  const gesamt = positionen.reduce((summe, p) => summe + p.summe, 0);
+  return {
+    bar: true,
+    test: false,
+    bezahlt: false,
+    nummer: daten.n,
+    zeit: new Date(daten.z),
+    lieferart: 'abholung',
+    email: daten.e,
+    name: daten.na,
+    telefon: daten.t,
+    rechnungsadresse: null,
+    lieferName: daten.na,
+    lieferadresse: null,
+    positionen,
+    warenwert: gesamt,
+    versand: 0,
+    gesamt,
+  };
+}
+
+function barUnterschrift(marke) {
+  return createHmac('sha256', process.env.STRIPE_WEBHOOK_SECRET || '')
+    .update(`annehmen-bar:${marke}`)
+    .digest('hex')
+    .slice(0, 32);
+}
+
+export function barLink(ursprung, daten) {
+  const marke = b64(JSON.stringify(daten));
+  return `${ursprung}/bestellung/annehmen/?t=${marke}&c=${barUnterschrift(marke)}`;
+}
+
+export function barLesen(marke, code) {
+  if (!barBereit() || !/^[A-Za-z0-9_-]{20,6000}$/.test(String(marke || ''))) return null;
+  const a = Buffer.from(barUnterschrift(marke));
+  const b = Buffer.from(String(code || ''));
+  if (a.length !== b.length || !timingSafeEqual(a, b)) return null;
+  try {
+    return JSON.parse(Buffer.from(marke, 'base64url').toString('utf8'));
+  } catch {
+    return null;
+  }
+}
+
+// Kurztext für Telegram. Bewusst ohne Name, Telefon und E-Mail des Kunden:
+// Personenbezogene Daten gehen nur an das eigene Postfach.
+export function kurzText(b) {
+  return [
+    `Neue Bestellung ${b.nummer}${b.test ? ' (Test)' : ''}`,
+    b.bar ? 'Abholung ab Hof, bar bei Übergabe' : b.lieferart === 'abholung' ? 'Abholung ab Hof, online bezahlt' : 'Versand, online bezahlt',
+    '',
+    ...b.positionen.map((p) => `${p.menge} x ${p.name}`),
+    '',
+    `Gesamt: ${cent(b.gesamt)}`,
+    'Name und Kontakt stehen in der E-Mail an das Postfach.',
+  ].join('\n');
 }

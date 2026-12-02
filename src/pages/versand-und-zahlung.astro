@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { SITE } from '../data/site.js';
+import { SITE, barModus } from '../data/site.js';
 import { euroText } from '../data/sorten.js';
 ---
 
@@ -8,6 +8,16 @@ import { euroText } from '../data/sorten.js';
   <section class="abschnitt">
     <div class="rahmen text recht">
       <h1>Versand und Zahlung</h1>
+
+      {
+        barModus() && (
+          <p class="hinweis-kasten">
+            <strong>Derzeit nur Abholung ab Hof.</strong> Du bestellst online und zahlst bar bei der Abholung. Wir melden
+            uns bei dir, um einen Termin auszumachen. Der Versand startet in Kürze, die Angaben dazu weiter unten gelten
+            ab dann.
+          </p>
+        )
+      }
 
       <h2>Liefergebiet</h2>
       <p>Wir liefern ausschließlich an Adressen in Österreich.</p>

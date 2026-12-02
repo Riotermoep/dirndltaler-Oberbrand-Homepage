@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import SortenKarte from '../../components/SortenKarte.astro';
 import { SORTEN, euroText, mlText, literpreisText, fuellmengenText, eckdaten } from '../../data/sorten.js';
-import { SITE } from '../../data/site.js';
+import { SITE, barModus } from '../../data/site.js';
 
 export function getStaticPaths() {
   return SORTEN.map((sorte) => ({ params: { slug: sorte.slug }, props: { sorte } }));
@@ -96,7 +96,7 @@ const angaben = [
         }
 
         <ul class="hinweise">
-          <li>Versand nur innerhalb Österreichs</li>
+          <li>{barModus() ? 'Derzeit nur Abholung ab Hof, Bezahlung bar bei Übergabe. Versand folgt in Kürze.' : 'Versand nur innerhalb Österreichs'}</li>
           <li>Abholung ab Hof nach Anruf, ohne Versandkosten</li>
           <li>Mehrwegflasche: {euroText(SITE.pfand)} Pfand, bei Rückgabe am Hof bekommst du es zurück</li>
           <li>{SITE.altershinweis}</li>

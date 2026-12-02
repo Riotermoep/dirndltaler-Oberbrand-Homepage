@@ -28,7 +28,7 @@ import Base from '../../layouts/Base.astro';
         fetch('/api/annehmen', {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ b: angaben.get('b'), c: angaben.get('c') }),
+          body: JSON.stringify({ b: angaben.get('b'), t: angaben.get('t'), c: angaben.get('c') }),
         })
           .then(function (antwort) {
             return antwort

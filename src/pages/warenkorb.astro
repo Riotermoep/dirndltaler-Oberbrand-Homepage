@@ -1,12 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import { SORTEN } from '../data/sorten.js';
-import { SITE, kasseSichtbar } from '../data/site.js';
+import { SITE, kasseSichtbar, barModus } from '../data/site.js';
 
 const kasse = kasseSichtbar();
+const bar = barModus();
 
 const daten = {
-  versand: SITE.versand,
+  versand: bar ? { pauschale: 0, freiAb: 0 } : SITE.versand,
   pfand: SITE.pfand,
   sorten: Object.fromEntries(
     SORTEN.map((s) => [s.slug, { name: s.name, groessen: Object.fromEntries(s.groessen.map((g) => [g.ml, g.preis])) }]),
@@ -48,7 +49,7 @@ const daten = {
                 <td></td>
               </tr>
               <tr>
-                <th scope="row" colspan="2">Versand innerhalb Österreichs</th>
+                <th scope="row" colspan="2">{bar ? 'Abholung ab Hof' : 'Versand innerhalb Österreichs'}</th>
                 <td class="zahl" data-korb-versand></td>
                 <td></td>
               </tr>
@@ -61,7 +62,16 @@ const daten = {
           </table>
         </div>
         <p class="klein leise">Das Pfand bekommst du zurück, wenn du die leeren Flaschen am Hof abgibst.</p>
-        <p class="klein leise">Preise inkl. 20 % USt. Bei Abholung ab Hof fallen keine <a href="/versand-und-zahlung/">Versandkosten</a> an.</p>
+        {
+          bar ? (
+            <p class="klein leise">
+              Preise inkl. 20 % USt. Derzeit nur Abholung ab Hof mit Barzahlung bei Übergabe. Versand bieten wir in Kürze
+              an.
+            </p>
+          ) : (
+            <p class="klein leise">Preise inkl. 20 % USt. Bei Abholung ab Hof fallen keine <a href="/versand-und-zahlung/">Versandkosten</a> an.</p>
+          )
+        }
         <p class="klein leise">{SITE.altershinweis}</p>
 
         {

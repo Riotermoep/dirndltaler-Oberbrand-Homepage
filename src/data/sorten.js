@@ -44,7 +44,7 @@ export const SORTEN = [
   },
   { slug: 'kirsch', name: 'Kirsch', art: 'Edelbrand', bezeichnung: null, vol: 41, groessen: [{ ml: 200, preis: 16.9 }, { ml: 350, preis: 28.9 }], allergene: null, text: 'Prall und fruchtig schauts owa vom Bam, bluatrot färbt’s die Äste. Des wird a edler Brand, vielleicht sogar da Beste.', bild: 'kirsch-flasche.jpg', freigestellt: true, bildAlt: 'Flasche Kirsch, 200 ml, schlanke Glasflasche mit pink-grünem Pinselstrich und weißem Etikett' },
   { slug: 'apfel', name: 'Apfel', art: 'Edelbrand', bezeichnung: null, vol: 41, groessen: [{ ml: 200, preis: 16.9 }, { ml: 350, preis: 28.9 }], allergene: null, text: 'Zur frühen Abendstund, hol i de Äpfe reif und gsund. A Frucht – sie wird oft unterschätzt, owa unser Apfelbrand der fetzt.', bild: 'apfel-flasche.jpg', freigestellt: true, bildAlt: 'Flasche Apfel, 350 ml, schlanke Glasflasche mit rot-grünem Pinselstrich und weißem Etikett' },
-  { slug: 'vogelbeere', name: 'Vogelbeere', art: 'Edelbrand', bezeichnung: null, vol: null, groessen: [{ ml: 200, preis: 39.9 }, { ml: 350, preis: 69.9 }], allergene: null, text: 'Aus wüden Beeren, rar und fein, entsteht a Tropfen, klar und rein. Vogelbeerbrand – kräftig im Wesen, für Kenner gmocht … und zum Genießen.', bild: null, bildAlt: null },
+  { slug: 'vogelbeere', name: 'Vogelbeere', art: 'Edelbrand', bezeichnung: null, vol: 44, groessen: [{ ml: 200, preis: 39.9 }, { ml: 350, preis: 69.9 }], allergene: null, text: 'Aus wüden Beeren, rar und fein, entsteht a Tropfen, klar und rein. Vogelbeerbrand – kräftig im Wesen, für Kenner gmocht … und zum Genießen.', bild: null, bildAlt: null },
   {
     slug: 'birne',
     name: 'Birne',
@@ -113,7 +113,7 @@ export const SORTEN = [
     name: 'Muskateller Trester',
     art: 'Special Edition · aus dem Sherryfass',
     bezeichnung: null,
-    vol: null,
+    vol: 45,
     groessen: [{ ml: 200, preis: 39.9 }],
     allergene: null,
     text: 'Feine Traube, zweites Leben, im Fass darf sie ihr Wesen geben. Muskateller Trester, sanft und klar – mit Sherry-Note, wunderbar.',

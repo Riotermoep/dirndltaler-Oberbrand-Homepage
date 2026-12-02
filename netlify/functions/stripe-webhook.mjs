@@ -11,7 +11,9 @@ import {
   annahmeCode,
   eingangText,
   internText,
+  kurzText,
 } from '../lib/bestellung.mjs';
+import { telegram } from '../lib/telegram.mjs';
 
 export const config = { path: '/api/stripe-webhook' };
 
@@ -62,6 +64,7 @@ export default async (request) => {
       text: internText(b, link),
       antwortAn: b.email || undefined,
     });
+    await telegram(kurzText(b));
 
     if (b.zahlung) {
       await stripe(`payment_intents/${b.zahlung}`, {
