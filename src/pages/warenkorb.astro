@@ -62,6 +62,11 @@ const daten = {
           </table>
         </div>
         <p class="klein leise">Das Pfand bekommst du zurück, wenn du die leeren Flaschen am Hof abgibst.</p>
+        {SITE.abholHinweis.text && (
+          <p class="hinweis-kasten versteckt" data-hinweis-bis={SITE.abholHinweis.bis}>
+            <strong>{SITE.abholHinweis.text}</strong> Für spätere Bestellungen machen wir einen Termin nach den Feiertagen aus.
+          </p>
+        )}
         {
           bar ? (
             <p class="klein leise">
