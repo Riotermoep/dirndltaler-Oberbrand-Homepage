@@ -24,6 +24,11 @@ export const SITE = {
   // wenn AGB 6.2 dazu passt.
   barAbholung: true,
 
+  // Befristeter Hinweis in Warenkorb und Kasse. Wird bis einschließlich
+  // „bis“ (JJJJ-MM-TT) angezeigt, danach blendet ihn die Seite selbst aus.
+  // Kein Hinweis: text auf '' setzen.
+  abholHinweis: { text: 'Letzter Abholtag vor Weihnachten: Mittwoch, 23. Dezember.', bis: '2026-12-23' },
+
   firmenbuch: 'FN 553514 t',
   firmenbuchgericht: 'Landesgericht St. Pölten',
   uid: 'ATU76819007',

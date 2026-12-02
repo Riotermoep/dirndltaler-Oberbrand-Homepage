@@ -176,3 +176,11 @@
 
   anzahlZeigen();
 })();
+
+// Befristete Hinweise: sichtbar bis einschließlich dem Datum in data-hinweis-bis.
+(function () {
+  var heute = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Vienna' }).format(new Date());
+  document.querySelectorAll('[data-hinweis-bis]').forEach(function (el) {
+    if (heute <= el.getAttribute('data-hinweis-bis')) el.classList.remove('versteckt');
+  });
+})();

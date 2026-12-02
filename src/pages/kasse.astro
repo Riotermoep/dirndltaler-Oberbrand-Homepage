@@ -95,6 +95,11 @@ const daten = {
                       Kürze an.
                     </p>
                   </div>
+                  {SITE.abholHinweis.text && (
+                    <p class="hinweis-kasten versteckt" data-hinweis-bis={SITE.abholHinweis.bis}>
+                      <strong>{SITE.abholHinweis.text}</strong> Für spätere Bestellungen machen wir einen Termin nach den Feiertagen aus.
+                    </p>
+                  )}
                   <input type="hidden" name="lieferart" value="abholung" />
                   <div class="stapel" style="width: 100%">
                     <h2>Deine Angaben</h2>
